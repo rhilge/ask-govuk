@@ -1,0 +1,667 @@
+{
+  "model_id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "prompt_version": "v1",
+  "distance_threshold": 0.7,
+  "top_k": 6,
+  "metrics": {
+    "retrieval_hit_rate": 1.0,
+    "citation_correctness": 0.9428571428571428,
+    "correct_refusals": 1.0,
+    "p95_latency_ms": 2710,
+    "avg_input_tokens": 1241,
+    "avg_output_tokens": 192
+  },
+  "details": [
+    {
+      "id": "q01",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme",
+        "https://www.gov.uk/renting-out-a-property/landlord-responsibilities",
+        "https://www.gov.uk/private-renting/document-checks",
+        "https://www.gov.uk/self-assessment-tax-returns/registering",
+        "https://www.gov.uk/private-renting/your-landlords-safety-responsibilities"
+      ],
+      "citation_ok": false,
+      "abstained": true,
+      "reason": "model_abstained",
+      "citations": []
+    },
+    {
+      "id": "q02",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+        "https://www.gov.uk/self-assessment-tax-returns/overview",
+        "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+        "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+        "https://www.gov.uk/self-assessment-tax-return-forms"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/self-assessment-tax-returns/deadlines"
+      ]
+    },
+    {
+      "id": "q03",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/tax-free-childcare/check-if-youre-eligible",
+        "https://www.gov.uk/tax-free-childcare/apply-for-tax-free-childcare",
+        "https://www.gov.uk/tax-free-childcare/what-tax-free-childcare-is",
+        "https://www.gov.uk/tax-free-childcare/what-tax-free-childcare-is",
+        "https://www.gov.uk/tax-free-childcare/check-if-youre-eligible"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/tax-free-childcare/apply-for-tax-free-childcare",
+        "https://www.gov.uk/tax-free-childcare/what-tax-free-childcare-is"
+      ]
+    },
+    {
+      "id": "q04",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/marriage-allowance/how-it-works",
+        "https://www.gov.uk/marriage-allowance/how-to-apply",
+        "https://www.gov.uk/marriage-allowance/how-it-works",
+        "https://www.gov.uk/married-couples-allowance/overview",
+        "https://www.gov.uk/marriage-allowance/how-to-apply"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/marriage-allowance/how-it-works"
+      ]
+    },
+    {
+      "id": "q05",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/register-for-vat/how-register-for-vat",
+        "https://www.gov.uk/register-for-vat/how-register-for-vat",
+        "https://www.gov.uk/register-for-vat/how-register-for-vat",
+        "https://www.gov.uk/register-for-vat/how-register-for-vat",
+        "https://www.gov.uk/register-for-vat/how-register-for-vat"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/register-for-vat/how-register-for-vat"
+      ]
+    },
+    {
+      "id": "q06",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/self-assessment-tax-returns/penalties",
+        "https://www.gov.uk/self-assessment-tax-returns/penalties",
+        "https://www.gov.uk/self-assessment-tax-returns/penalties",
+        "https://www.gov.uk/pay-self-assessment-penalty/overview",
+        "https://www.gov.uk/pay-self-assessment-penalty/check-payment-has-been-received"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/self-assessment-tax-returns/penalties",
+        "https://www.gov.uk/pay-self-assessment-penalty/overview"
+      ]
+    },
+    {
+      "id": "q07",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/tax-appeals/penalty",
+        "https://www.gov.uk/tax-appeals/penalty",
+        "https://www.gov.uk/complain-about-hmrc",
+        "https://www.gov.uk/tax-appeals/penalty",
+        "https://www.gov.uk/tax-appeals/penalty"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/tax-appeals/penalty"
+      ]
+    },
+    {
+      "id": "q08",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/child-benefit/eligibility",
+        "https://www.gov.uk/child-benefit/eligibility",
+        "https://www.gov.uk/child-benefit/eligibility",
+        "https://www.gov.uk/child-benefit/how-it-works",
+        "https://www.gov.uk/child-benefit/what-youll-get"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/child-benefit/eligibility",
+        "https://www.gov.uk/child-benefit/how-it-works"
+      ]
+    },
+    {
+      "id": "q09",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/child-benefit-tax-charge/overview",
+        "https://www.gov.uk/child-benefit-tax-charge/overview",
+        "https://www.gov.uk/child-benefit-tax-charge/pay-tax-charge-paye",
+        "https://www.gov.uk/child-benefit-tax-charge/overview",
+        "https://www.gov.uk/child-benefit-tax-charge/overview"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/child-benefit-tax-charge/overview"
+      ]
+    },
+    {
+      "id": "q10",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/income-tax/overview",
+        "https://www.gov.uk/income-tax-rates/current-rates-and-allowances",
+        "https://www.gov.uk/income-tax-rates/current-rates-and-allowances",
+        "https://www.gov.uk/inheritance-tax/overview",
+        "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay"
+      ],
+      "citation_ok": false,
+      "abstained": true,
+      "reason": "model_abstained",
+      "citations": []
+    },
+    {
+      "id": "q11",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/scottish-income-tax/how-it-works",
+        "https://www.gov.uk/scottish-income-tax/2025-to-2026-tax-year",
+        "https://www.gov.uk/scottish-income-tax/who-pays",
+        "https://www.gov.uk/scottish-income-tax/if-you-live-in-more-than-one-home",
+        "https://www.gov.uk/scottish-income-tax/if-you-move-to-or-from-scotland"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/scottish-income-tax/how-it-works",
+        "https://www.gov.uk/scottish-income-tax/2025-to-2026-tax-year"
+      ]
+    },
+    {
+      "id": "q12",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/vat-flat-rate-scheme/overview",
+        "https://www.gov.uk/how-vat-works/vat-schemes",
+        "https://www.gov.uk/vat-flat-rate-scheme/who-can-join",
+        "https://www.gov.uk/vat-flat-rate-scheme/how-to-join",
+        "https://www.gov.uk/vat-flat-rate-scheme/how-much-you-pay"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/how-vat-works/vat-schemes",
+        "https://www.gov.uk/vat-flat-rate-scheme/overview",
+        "https://www.gov.uk/vat-flat-rate-scheme/who-can-join"
+      ]
+    },
+    {
+      "id": "q13",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/vat-cash-accounting-scheme/overview",
+        "https://www.gov.uk/vat-cash-accounting-scheme/eligibility",
+        "https://www.gov.uk/vat-cash-accounting-scheme/join-or-leave-the-scheme",
+        "https://www.gov.uk/how-vat-works/vat-schemes",
+        "https://www.gov.uk/vat-retail-schemes/how-vat-retail-schemes-work"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/vat-cash-accounting-scheme/overview"
+      ]
+    },
+    {
+      "id": "q14",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/tax-codes/overview",
+        "https://www.gov.uk/tax-codes/what-your-tax-code-means",
+        "https://www.gov.uk/tax-codes/what-your-tax-code-means",
+        "https://www.gov.uk/tax-codes/what-your-tax-code-means",
+        "https://www.gov.uk/employee-tax-codes/numbers"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/tax-codes/overview",
+        "https://www.gov.uk/tax-codes/what-your-tax-code-means",
+        "https://www.gov.uk/employee-tax-codes/numbers"
+      ]
+    },
+    {
+      "id": "q15",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/pay-self-assessment-tax-bill/through-your-tax-code",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/bank-or-building-society",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/pay-weekly-monthly",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/overview",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/through-your-tax-code"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/pay-self-assessment-tax-bill/overview",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/bank-or-building-society",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/pay-weekly-monthly",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/through-your-tax-code",
+        "https://www.gov.uk/pay-self-assessment-tax-bill/by-debit-or-credit-card-online"
+      ]
+    },
+    {
+      "id": "q16",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/self-employed-national-insurance-rates",
+        "https://www.gov.uk/self-employed-national-insurance-rates",
+        "https://www.gov.uk/pay-class-2-national-insurance/overview",
+        "https://www.gov.uk/self-employed-national-insurance-rates",
+        "https://www.gov.uk/pay-class-2-national-insurance/if-you-work-or-live-abroad"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/self-employed-national-insurance-rates"
+      ]
+    },
+    {
+      "id": "q17",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/apply-national-insurance-number/how-to-apply",
+        "https://www.gov.uk/apply-national-insurance-number/who-can-apply",
+        "https://www.gov.uk/apply-national-insurance-number/how-to-apply",
+        "https://www.gov.uk/apply-national-insurance-number/how-to-apply",
+        "https://www.gov.uk/apply-national-insurance-number/who-can-apply"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/apply-national-insurance-number/how-to-apply"
+      ]
+    },
+    {
+      "id": "q18",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/expenses-if-youre-self-employed/legal-financial",
+        "https://www.gov.uk/expenses-if-youre-self-employed/staff",
+        "https://www.gov.uk/expenses-if-youre-self-employed/overview",
+        "https://www.gov.uk/expenses-if-youre-self-employed/overview",
+        "https://www.gov.uk/expenses-if-youre-self-employed/office-property"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/expenses-if-youre-self-employed/overview",
+        "https://www.gov.uk/expenses-if-youre-self-employed/legal-financial",
+        "https://www.gov.uk/expenses-if-youre-self-employed/staff",
+        "https://www.gov.uk/expenses-if-youre-self-employed/office-property"
+      ]
+    },
+    {
+      "id": "q19",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/capital-gains-tax/overview",
+        "https://www.gov.uk/capital-gains-tax/rates",
+        "https://www.gov.uk/capital-gains-tax/rates",
+        "https://www.gov.uk/capital-gains-tax/rates",
+        "https://www.gov.uk/capital-gains-tax/reporting-and-paying-capital-gains-tax"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/capital-gains-tax/overview",
+        "https://www.gov.uk/capital-gains-tax/work-out-need-to-pay",
+        "https://www.gov.uk/capital-gains-tax/rates",
+        "https://www.gov.uk/capital-gains-tax/reporting-and-paying-capital-gains-tax"
+      ]
+    },
+    {
+      "id": "q20",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020",
+        "https://www.gov.uk/report-and-pay-your-capital-gains-tax/what-you-need-to-do",
+        "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020",
+        "https://www.gov.uk/capital-gains-tax/reporting-and-paying-capital-gains-tax",
+        "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-sold-a-property-in-the-uk-on-or-after-6-april-2020",
+        "https://www.gov.uk/capital-gains-tax/reporting-and-paying-capital-gains-tax"
+      ]
+    },
+    {
+      "id": "q21",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme",
+        "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme",
+        "https://www.gov.uk/rent-room-in-your-home/becoming-a-resident-landlord",
+        "https://www.gov.uk/rent-room-in-your-home/rent-bills-and-tax",
+        "https://www.gov.uk/rent-room-in-your-home/rent-bills-and-tax"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/rent-room-in-your-home/the-rent-a-room-scheme"
+      ]
+    },
+    {
+      "id": "q22",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/inheritance-tax/overview",
+        "https://www.gov.uk/valuing-estate-of-someone-who-died/estimate-estate-value",
+        "https://www.gov.uk/valuing-estate-of-someone-who-died/estimate-estate-value",
+        "https://www.gov.uk/valuing-estate-of-someone-who-died/estimate-estate-value",
+        "https://www.gov.uk/valuing-estate-of-someone-who-died/estimate-estate-value"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/inheritance-tax/overview"
+      ]
+    },
+    {
+      "id": "q23",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/become-sole-trader/what-sole-trader",
+        "https://www.gov.uk/become-sole-trader/what-sole-trader",
+        "https://www.gov.uk/become-sole-trader/what-sole-trader",
+        "https://www.gov.uk/become-sole-trader/register-sole-trader",
+        "https://www.gov.uk/become-sole-trader/what-sole-trader"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/become-sole-trader/what-sole-trader",
+        "https://www.gov.uk/become-sole-trader/register-sole-trader"
+      ]
+    },
+    {
+      "id": "q24",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/employers-sick-pay/eligibility-and-form-ssp1",
+        "https://www.gov.uk/statutory-sick-pay/eligibility",
+        "https://www.gov.uk/employers-sick-pay/overview",
+        "https://www.gov.uk/statutory-sick-pay/overview",
+        "https://www.gov.uk/employers-sick-pay/eligibility-and-form-ssp1"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/statutory-sick-pay/eligibility",
+        "https://www.gov.uk/employers-sick-pay/eligibility-and-form-ssp1"
+      ]
+    },
+    {
+      "id": "q25",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/paternity-pay-leave/leave",
+        "https://www.gov.uk/paternity-pay-leave/adoption",
+        "https://www.gov.uk/paternity-pay-leave/adoption",
+        "https://www.gov.uk/paternity-pay-leave/adoption",
+        "https://www.gov.uk/paternity-pay-leave/eligibility"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/paternity-pay-leave/leave"
+      ]
+    },
+    {
+      "id": "q26",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/shared-parental-leave-and-pay/how-it-works",
+        "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/eligibility",
+        "https://www.gov.uk/shared-parental-leave-and-pay/what-youll-get",
+        "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/overview",
+        "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/starting-shared-parental-leave"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/shared-parental-leave-and-pay/how-it-works",
+        "https://www.gov.uk/shared-parental-leave-and-pay-employer-guide/overview"
+      ]
+    },
+    {
+      "id": "q27",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa",
+        "https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa",
+        "https://www.gov.uk/individual-savings-accounts/withdrawing-your-money",
+        "https://www.gov.uk/lifetime-isa/overview",
+        "https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa",
+        "https://www.gov.uk/individual-savings-accounts/withdrawing-your-money"
+      ]
+    },
+    {
+      "id": "q28",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/tax-on-dividends/check-tax-on-dividends",
+        "https://www.gov.uk/tax-on-dividends/check-tax-on-dividends",
+        "https://www.gov.uk/tax-on-dividends/check-tax-on-dividends",
+        "https://www.gov.uk/tax-on-dividends/check-tax-on-dividends",
+        "https://www.gov.uk/tax-on-dividends/how-to-report-tax-on-dividends"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/tax-on-dividends/check-tax-on-dividends"
+      ]
+    },
+    {
+      "id": "q29",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/appoint-tax-agent/agent-manage-your-tax",
+        "https://www.gov.uk/appoint-tax-agent/overview",
+        "https://www.gov.uk/appoint-tax-agent/authorise-tax-intermediary",
+        "https://www.gov.uk/appoint-tax-agent/power-of-attorney-over-tax",
+        "https://www.gov.uk/appoint-tax-agent/friend-relative-manage-your-tax-online"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/appoint-tax-agent/agent-manage-your-tax"
+      ]
+    },
+    {
+      "id": "q30",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/what-is-the-construction-industry-scheme",
+        "https://www.gov.uk/what-you-must-do-as-a-cis-contractor/who-is-covered-by-cis",
+        "https://www.gov.uk/what-is-the-construction-industry-scheme",
+        "https://www.gov.uk/what-is-the-construction-industry-scheme",
+        "https://www.gov.uk/what-is-the-construction-industry-scheme"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/what-is-the-construction-industry-scheme",
+        "https://www.gov.uk/what-you-must-do-as-a-cis-contractor/who-is-covered-by-cis"
+      ]
+    },
+    {
+      "id": "q31",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/tax-codes/if-youve-paid-too-much-or-too-little-tax",
+        "https://www.gov.uk/tax-overpayments-and-underpayments/if-youre-due-a-refund",
+        "https://www.gov.uk/self-assessment-tax-returns/corrections",
+        "https://www.gov.uk/tax-overpayments-and-underpayments/tax-calculation",
+        "https://www.gov.uk/tax-overpayments-and-underpayments/if-you-owe-tax"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/tax-overpayments-and-underpayments/tax-calculation",
+        "https://www.gov.uk/tax-codes/if-youve-paid-too-much-or-too-little-tax",
+        "https://www.gov.uk/tax-overpayments-and-underpayments/if-youre-due-a-refund",
+        "https://www.gov.uk/tax-overpayments-and-underpayments/if-you-owe-tax",
+        "https://www.gov.uk/self-assessment-tax-returns/corrections"
+      ]
+    },
+    {
+      "id": "q32",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/difficulties-paying-hmrc/overview",
+        "https://www.gov.uk/difficulties-paying-hmrc/help-and-advice",
+        "https://www.gov.uk/difficulties-paying-hmrc/pay-in-instalments",
+        "https://www.gov.uk/difficulties-paying-hmrc/pay-in-instalments",
+        "https://www.gov.uk/difficulties-paying-hmrc/how-much-you-pay"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/difficulties-paying-hmrc/overview",
+        "https://www.gov.uk/difficulties-paying-hmrc/pay-in-instalments",
+        "https://www.gov.uk/difficulties-paying-hmrc/how-much-you-pay",
+        "https://www.gov.uk/difficulties-paying-hmrc/help-and-advice"
+      ]
+    },
+    {
+      "id": "q33",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/complain-about-hmrc",
+        "https://www.gov.uk/contact-hmrc",
+        "https://www.gov.uk/complain-about-hmrc",
+        "https://www.gov.uk/complain-about-hmrc",
+        "https://www.gov.uk/complain-about-hmrc"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/complain-about-hmrc"
+      ]
+    },
+    {
+      "id": "q34",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/claim-gift-aid/how-to-claim",
+        "https://www.gov.uk/claim-gift-aid/what-you-can-claim-it-on",
+        "https://www.gov.uk/claim-gift-aid/overview",
+        "https://www.gov.uk/donating-to-charity/gift-aid",
+        "https://www.gov.uk/claim-gift-aid/gift-aid-declarations"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/claim-gift-aid/how-to-claim",
+        "https://www.gov.uk/claim-gift-aid/overview",
+        "https://www.gov.uk/claim-gift-aid/what-you-can-claim-it-on"
+      ]
+    },
+    {
+      "id": "q35",
+      "retrieval_hit": true,
+      "top5": [
+        "https://www.gov.uk/pay-corporation-tax/overview",
+        "https://www.gov.uk/pay-corporation-tax/bank-or-building-society",
+        "https://www.gov.uk/pay-corporation-tax/bank-or-building-society",
+        "https://www.gov.uk/pay-corporation-tax/debit-or-credit-card",
+        "https://www.gov.uk/corporation-tax/overview"
+      ],
+      "citation_ok": true,
+      "abstained": false,
+      "reason": "answered",
+      "citations": [
+        "https://www.gov.uk/pay-corporation-tax/overview",
+        "https://www.gov.uk/pay-corporation-tax/bank-or-building-society",
+        "https://www.gov.uk/pay-corporation-tax/debit-or-credit-card"
+      ]
+    },
+    {
+      "id": "r01",
+      "abstained": true,
+      "reason": "below_threshold"
+    },
+    {
+      "id": "r02",
+      "abstained": true,
+      "reason": "below_threshold"
+    },
+    {
+      "id": "r03",
+      "abstained": true,
+      "reason": "below_threshold"
+    },
+    {
+      "id": "r04",
+      "abstained": true,
+      "reason": "below_threshold"
+    },
+    {
+      "id": "r05",
+      "abstained": true,
+      "reason": "model_abstained"
+    }
+  ]
+}

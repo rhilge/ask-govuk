@@ -27,3 +27,17 @@ uv run python -m askgovuk.chunk      # writes data/chunks.jsonl
 ## Planned
 
 Embeddings with Bedrock, pgvector hybrid search, a Lambda query path with a score threshold and citation check, an evaluation suite run as a CI gate, and Terraform with GitHub Actions OIDC.
+
+## Baseline results (vector search only)
+
+Claude Haiku 4.5 on Bedrock, Titan Text Embeddings v2, S3 Vectors, top 6 chunks, distance threshold 0.70, 40 golden questions (`eval/baseline-v1-vector-only.json`).
+
+| Metric | Result |
+|---|---|
+| Retrieval hit rate (expected page in top 5) | 100% (35/35) |
+| Citation correctness | 94.3% (33/35) |
+| Correct refusals | 100% (5/5) |
+| p95 latency | 2.7 s |
+| Average tokens per question | 1,241 in, 192 out |
+
+Both citation failures were retrieval misses, not model errors: the page was found, but the chunk holding the answer ranked below the top 6, so the model rightly said it could not find it. The page-level hit rate hides this, so the next step is to score retrieval at chunk level and add keyword search to the ranking.
