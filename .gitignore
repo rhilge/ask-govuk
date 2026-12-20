@@ -6,3 +6,4 @@ data/chunks.jsonl
 .terraform/
 *.tfstate*
 .env
+data/*.log
