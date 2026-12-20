@@ -61,9 +61,10 @@ resource "aws_budgets_budget" "monthly" {
 }
 
 # GitHub Actions authenticates with short-lived OIDC tokens, so no AWS keys are stored in GitHub.
-resource "aws_iam_openid_connect_provider" "github" {
-  url            = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
+# An account can hold only one provider per URL, and this one already exists, so look it up
+# rather than manage it here.
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
 }
 
 data "aws_iam_policy_document" "github_trust" {
@@ -72,7 +73,7 @@ data "aws_iam_policy_document" "github_trust" {
 
     principals {
       type        = "Federated"
-      identifiers = [aws_iam_openid_connect_provider.github.arn]
+      identifiers = [data.aws_iam_openid_connect_provider.github.arn]
     }
 
     condition {

@@ -5,15 +5,17 @@ Each entry: what was chosen, what was rejected, and why. Newest at the bottom.
 ## 1. Model access: Claude on Amazon Bedrock (eu-west-2)
 - **Rejected:** calling the Anthropic API directly.
 - **Why:** Bedrock keeps inference inside the AWS account and IAM, which is what a UK public-sector client would require.
-- **To check before building:** model availability and pricing in eu-west-2.
+- Checked on 2026-12-20: Claude Sonnet 5.5 and Haiku 5.5 are served in the account through EU inference profiles (`eu.anthropic.claude-sonnet-5-5`, `eu.anthropic.claude-haiku-5-5`). Embedding candidates are Titan Text Embeddings v2 and Cohere Embed v4.
+- **Still to check:** pricing for the chosen models.
 
 ## 2. Retrieval: own pipeline (chunk, embed, hybrid search)
 - **Rejected:** Bedrock Knowledge Bases.
 - **Why:** faster to stand up, but it hides chunking, search and grounding, which are the parts worth understanding and measuring.
 
-## 3. Vector store: pgvector on a small RDS Postgres (or S3 Vectors if available in region)
-- **Rejected:** OpenSearch Serverless.
-- **Why:** its minimum monthly cost is too high for a portfolio project.
+## 3. Vector store: Amazon S3 Vectors
+- Checked on 2026-12-20: S3 Vectors is available in eu-west-2.
+- **Rejected:** a small always-on RDS Postgres with pgvector, which costs about the whole monthly budget (under 10 GBP) on its own; and OpenSearch Serverless, whose minimum monthly cost is higher still.
+- **Trade-off:** S3 Vectors does not do keyword search, so the lexical half of hybrid search needs a separate mechanism (to be decided and recorded here).
 
 ## 4. Chunking: by page structure
 - Split on h2/h3 within each GOV.UK guide part, keep tables whole, cap sections at 2,000 characters and split only between blocks.
