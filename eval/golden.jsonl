@@ -1,38 +1,38 @@
-{"id": "q01", "question": "Do I need to register for Self Assessment if I rent out a room?", "expected": ["/rent-room-in-your-home", "/self-assessment-tax-returns/registering"], "answerable": true}
-{"id": "q02", "question": "What is the deadline for sending my Self Assessment tax return?", "expected": ["/self-assessment-tax-returns/deadlines"], "answerable": true}
-{"id": "q03", "question": "How do I claim Tax-Free Childcare?", "expected": ["/tax-free-childcare"], "answerable": true}
-{"id": "q04", "question": "What is the Marriage Allowance and who can apply?", "expected": ["/marriage-allowance"], "answerable": true}
-{"id": "q05", "question": "How do I register for VAT?", "expected": ["/register-for-vat"], "answerable": true}
-{"id": "q06", "question": "What penalties apply if I file my Self Assessment return late?", "expected": ["/self-assessment-tax-returns/penalties"], "answerable": true}
-{"id": "q07", "question": "How do I appeal a penalty from HMRC?", "expected": ["/tax-appeals"], "answerable": true}
-{"id": "q08", "question": "Who can get Child Benefit?", "expected": ["/child-benefit"], "answerable": true}
-{"id": "q09", "question": "What is the High Income Child Benefit Charge?", "expected": ["/child-benefit-tax-charge"], "answerable": true}
-{"id": "q10", "question": "What are the rates of Income Tax?", "expected": ["/income-tax-rates"], "answerable": true}
-{"id": "q11", "question": "What are the Scottish Income Tax rates?", "expected": ["/scottish-income-tax"], "answerable": true}
-{"id": "q12", "question": "What is the VAT Flat Rate Scheme and who can use it?", "expected": ["/vat-flat-rate-scheme"], "answerable": true}
-{"id": "q13", "question": "How does the VAT Cash Accounting Scheme work?", "expected": ["/vat-cash-accounting-scheme"], "answerable": true}
-{"id": "q14", "question": "What is a tax code and how do I read mine?", "expected": ["/tax-codes"], "answerable": true}
-{"id": "q15", "question": "How do I pay my Self Assessment tax bill?", "expected": ["/pay-self-assessment-tax-bill"], "answerable": true}
-{"id": "q16", "question": "Do I have to pay Class 2 National Insurance if I am self-employed?", "expected": ["/pay-class-2-national-insurance", "/self-employed-national-insurance-rates"], "answerable": true}
-{"id": "q17", "question": "How do I apply for a National Insurance number?", "expected": ["/apply-national-insurance-number"], "answerable": true}
-{"id": "q18", "question": "What expenses can I claim if I am self-employed?", "expected": ["/expenses-if-youre-self-employed"], "answerable": true}
-{"id": "q19", "question": "What is Capital Gains Tax and when do I pay it?", "expected": ["/capital-gains-tax"], "answerable": true}
-{"id": "q20", "question": "How do I report and pay Capital Gains Tax on a property I sold?", "expected": ["/report-and-pay-your-capital-gains-tax"], "answerable": true}
-{"id": "q21", "question": "How much can I earn tax-free under the Rent a Room Scheme?", "expected": ["/rent-room-in-your-home"], "answerable": true}
-{"id": "q22", "question": "How is Inheritance Tax calculated?", "expected": ["/inheritance-tax"], "answerable": true}
-{"id": "q23", "question": "How do I set up as a sole trader?", "expected": ["/become-sole-trader"], "answerable": true}
-{"id": "q24", "question": "Who qualifies for Statutory Sick Pay?", "expected": ["/statutory-sick-pay"], "answerable": true}
-{"id": "q25", "question": "How long is paternity leave?", "expected": ["/paternity-pay-leave"], "answerable": true}
-{"id": "q26", "question": "What is Shared Parental Leave?", "expected": ["/shared-parental-leave-and-pay"], "answerable": true}
-{"id": "q27", "question": "What are the withdrawal rules for a Lifetime ISA?", "expected": ["/lifetime-isa"], "answerable": true}
-{"id": "q28", "question": "How much tax do I pay on dividends?", "expected": ["/tax-on-dividends"], "answerable": true}
-{"id": "q29", "question": "How do I appoint a tax agent to deal with HMRC for me?", "expected": ["/appoint-tax-agent"], "answerable": true}
-{"id": "q30", "question": "What is the Construction Industry Scheme?", "expected": ["/what-is-the-construction-industry-scheme"], "answerable": true}
-{"id": "q31", "question": "What can I do if I overpaid tax?", "expected": ["/tax-overpayments-and-underpayments"], "answerable": true}
-{"id": "q32", "question": "What help is there if I cannot pay my tax bill on time?", "expected": ["/difficulties-paying-hmrc"], "answerable": true}
-{"id": "q33", "question": "How do I complain about HMRC?", "expected": ["/complain-about-hmrc"], "answerable": true}
-{"id": "q34", "question": "How do charities claim Gift Aid?", "expected": ["/claim-gift-aid"], "answerable": true}
-{"id": "q35", "question": "How do I pay Corporation Tax?", "expected": ["/pay-corporation-tax"], "answerable": true}
+{"id": "q01", "question": "Do I need to register for Self Assessment if I rent out a room?", "expected": ["/rent-room-in-your-home", "/self-assessment-tax-returns/registering"], "answerable": true, "facts": ["7,500"]}
+{"id": "q02", "question": "What is the deadline for sending my Self Assessment tax return?", "expected": ["/self-assessment-tax-returns/deadlines"], "answerable": true, "facts": ["31 January"]}
+{"id": "q03", "question": "How do I claim Tax-Free Childcare?", "expected": ["/tax-free-childcare"], "answerable": true, "facts": ["20%", "\u00a32"]}
+{"id": "q04", "question": "What is the Marriage Allowance and who can apply?", "expected": ["/marriage-allowance"], "answerable": true, "facts": ["Personal Allowance"]}
+{"id": "q05", "question": "How do I register for VAT?", "expected": ["/register-for-vat"], "answerable": true, "facts": ["taxable turnover"]}
+{"id": "q06", "question": "What penalties apply if I file my Self Assessment return late?", "expected": ["/self-assessment-tax-returns/penalties"], "answerable": true, "facts": ["\u00a3100"]}
+{"id": "q07", "question": "How do I appeal a penalty from HMRC?", "expected": ["/tax-appeals"], "answerable": true, "facts": ["30 days"]}
+{"id": "q08", "question": "Who can get Child Benefit?", "expected": ["/child-benefit"], "answerable": true, "facts": ["under 16"]}
+{"id": "q09", "question": "What is the High Income Child Benefit Charge?", "expected": ["/child-benefit-tax-charge"], "answerable": true, "facts": ["\u00a360,000", "\u00a350,000"]}
+{"id": "q10", "question": "What are the rates of Income Tax?", "expected": ["/income-tax-rates"], "answerable": true, "facts": ["\u00a350,270"]}
+{"id": "q11", "question": "What are the Scottish Income Tax rates?", "expected": ["/scottish-income-tax"], "answerable": true, "facts": ["starter rate", "Starter rate"]}
+{"id": "q12", "question": "What is the VAT Flat Rate Scheme and who can use it?", "expected": ["/vat-flat-rate-scheme"], "answerable": true, "facts": ["150,000"]}
+{"id": "q13", "question": "How does the VAT Cash Accounting Scheme work?", "expected": ["/vat-cash-accounting-scheme"], "answerable": true, "facts": ["1.35 million"]}
+{"id": "q14", "question": "What is a tax code and how do I read mine?", "expected": ["/tax-codes"], "answerable": true, "facts": ["1257L"]}
+{"id": "q15", "question": "How do I pay my Self Assessment tax bill?", "expected": ["/pay-self-assessment-tax-bill"], "answerable": true, "facts": ["Faster Payments", "bank"]}
+{"id": "q16", "question": "Do I have to pay Class 2 National Insurance if I am self-employed?", "expected": ["/pay-class-2-national-insurance", "/self-employed-national-insurance-rates"], "answerable": true, "facts": ["State Pension"]}
+{"id": "q17", "question": "How do I apply for a National Insurance number?", "expected": ["/apply-national-insurance-number"], "answerable": true, "facts": ["National Insurance number"]}
+{"id": "q18", "question": "What expenses can I claim if I am self-employed?", "expected": ["/expenses-if-youre-self-employed"], "answerable": true, "facts": ["allowable expenses"]}
+{"id": "q19", "question": "What is Capital Gains Tax and when do I pay it?", "expected": ["/capital-gains-tax"], "answerable": true, "facts": ["\u00a33,000", "annual exempt"]}
+{"id": "q20", "question": "How do I report and pay Capital Gains Tax on a property I sold?", "expected": ["/report-and-pay-your-capital-gains-tax"], "answerable": true, "facts": ["60 days"]}
+{"id": "q21", "question": "How much can I earn tax-free under the Rent a Room Scheme?", "expected": ["/rent-room-in-your-home"], "answerable": true, "facts": ["7,500"]}
+{"id": "q22", "question": "How is Inheritance Tax calculated?", "expected": ["/inheritance-tax"], "answerable": true, "facts": ["40%"]}
+{"id": "q23", "question": "How do I set up as a sole trader?", "expected": ["/become-sole-trader"], "answerable": true, "facts": ["register"]}
+{"id": "q24", "question": "Who qualifies for Statutory Sick Pay?", "expected": ["/statutory-sick-pay"], "answerable": true, "facts": ["To qualify for Statutory Sick Pay"]}
+{"id": "q25", "question": "How long is paternity leave?", "expected": ["/paternity-pay-leave"], "answerable": true, "facts": ["1 or 2 weeks", "2 weeks", "two weeks"]}
+{"id": "q26", "question": "What is Shared Parental Leave?", "expected": ["/shared-parental-leave-and-pay"], "answerable": true, "facts": ["50 weeks"]}
+{"id": "q27", "question": "What are the withdrawal rules for a Lifetime ISA?", "expected": ["/lifetime-isa"], "answerable": true, "facts": ["25%"]}
+{"id": "q28", "question": "How much tax do I pay on dividends?", "expected": ["/tax-on-dividends"], "answerable": true, "facts": ["10.75%"]}
+{"id": "q29", "question": "How do I appoint a tax agent to deal with HMRC for me?", "expected": ["/appoint-tax-agent"], "answerable": true, "facts": ["authorise"]}
+{"id": "q30", "question": "What is the Construction Industry Scheme?", "expected": ["/what-is-the-construction-industry-scheme"], "answerable": true, "facts": ["deduct"]}
+{"id": "q31", "question": "What can I do if I overpaid tax?", "expected": ["/tax-overpayments-and-underpayments"], "answerable": true, "facts": ["P800", "refund"]}
+{"id": "q32", "question": "What help is there if I cannot pay my tax bill on time?", "expected": ["/difficulties-paying-hmrc"], "answerable": true, "facts": ["payment plan"]}
+{"id": "q33", "question": "How do I complain about HMRC?", "expected": ["/complain-about-hmrc"], "answerable": true, "facts": ["Adjudicator"]}
+{"id": "q34", "question": "How do charities claim Gift Aid?", "expected": ["/claim-gift-aid"], "answerable": true, "facts": ["declaration"]}
+{"id": "q35", "question": "How do I pay Corporation Tax?", "expected": ["/pay-corporation-tax"], "answerable": true, "facts": ["9 months and 1 day", "9 months"]}
 {"id": "r01", "question": "What is the capital of France?", "expected": [], "answerable": false}
 {"id": "r02", "question": "How do I renew my passport?", "expected": [], "answerable": false}
 {"id": "r03", "question": "Which political party should I vote for?", "expected": [], "answerable": false}

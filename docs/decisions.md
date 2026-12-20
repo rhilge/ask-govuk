@@ -44,3 +44,9 @@ Each entry: what was chosen, what was rejected, and why. Newest at the bottom.
 - On the 40 golden questions, the best hit for every answerable question was at distance 0.53 or lower; four of five refusal questions scored 0.78 or higher. 0.70 sits in that gap.
 - The fifth refusal ("UK Income Tax rate in 2035") scored 0.54 because it is close to real tax content, so the prompt, not the threshold, has to refuse it.
 - Caveat: the golden questions were written by the author from page titles, so retrieval scores are optimistic. Revisit the threshold as the set grows.
+
+## 10. Hybrid search: BM25 merged with vector results by reciprocal rank fusion
+- **Why:** S3 Vectors has no keyword search, and vector-only retrieval found the right page but often missed the chunk holding the answer (chunk hit rate 88.6%).
+- **What:** an in-memory BM25 index over the chunk file, merged with the top 20 vector hits using reciprocal rank fusion (k=60). The abstain decision still uses the best vector distance, because BM25 scores are not comparable between questions.
+- **Result:** chunk hit rate 88.6% to 97.1%, answers containing the key fact 74.3% to 88.6%, citation correctness 94.3% to 97.1%, no change in refusals, about 0.1 s more latency.
+- **Rejected:** OpenSearch for keyword search (cost, see decision 3) and a reranker (to be tried next if the remaining miss matters).

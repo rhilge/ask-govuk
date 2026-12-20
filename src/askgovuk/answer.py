@@ -13,10 +13,11 @@ import time
 import boto3
 
 from askgovuk.embed import REGION
-from askgovuk.search import vector_search
+from askgovuk.search import retrieve
 
 MODEL_ID = os.environ.get("ANSWER_MODEL", "eu.anthropic.claude-haiku-4-5-20251001-v1:0")
 PROMPT_VERSION = "v1"
+RETRIEVAL = os.environ.get("RETRIEVAL", "hybrid")
 DISTANCE_THRESHOLD = float(os.environ.get("DISTANCE_THRESHOLD", "0.70"))
 TOP_K = int(os.environ.get("TOP_K", "6"))
 NOT_FOUND = "I can't find this in GOV.UK guidance."
@@ -58,15 +59,19 @@ def check_citations(text: str, sources: list[dict]) -> tuple[list[str], bool]:
 
 def answer(question: str) -> dict:
     start = time.time()
-    hits = vector_search(question, k=TOP_K)
-    sources = [h for h in hits if h["distance"] <= DISTANCE_THRESHOLD]
+    hits, best = retrieve(question, k=TOP_K, mode=RETRIEVAL)
+    if RETRIEVAL == "hybrid":
+        sources = hits if best <= DISTANCE_THRESHOLD else []
+    else:
+        sources = [h for h in hits if h["distance"] <= DISTANCE_THRESHOLD]
     result = {
         "question": question,
         "answer": NOT_FOUND,
         "citations": [],
         "abstained": True,
         "reason": "below_threshold",
-        "retrieved": [{"url": h["url"], "distance": round(h["distance"], 3)} for h in hits],
+        "retrieval": RETRIEVAL,
+        "retrieved": [{"url": h["url"], "distance": None if h.get("distance") is None else round(h["distance"], 3)} for h in hits],
         "model_id": MODEL_ID,
         "prompt_version": PROMPT_VERSION,
         "input_tokens": 0,

@@ -28,16 +28,20 @@ uv run python -m askgovuk.chunk      # writes data/chunks.jsonl
 
 Embeddings with Bedrock, pgvector hybrid search, a Lambda query path with a score threshold and citation check, an evaluation suite run as a CI gate, and Terraform with GitHub Actions OIDC.
 
-## Baseline results (vector search only)
+## Results
 
-Claude Haiku 4.5 on Bedrock, Titan Text Embeddings v2, S3 Vectors, top 6 chunks, distance threshold 0.70, 40 golden questions (`eval/baseline-v1-vector-only.json`).
+Claude Haiku 4.5 on Bedrock, Titan Text Embeddings v2, S3 Vectors, top 6 chunks, distance threshold 0.70, 40 golden questions (35 answerable, 5 to refuse). Raw output is in `eval/results-vector.json` and `eval/results-hybrid.json`.
 
-| Metric | Result |
-|---|---|
-| Retrieval hit rate (expected page in top 5) | 100% (35/35) |
-| Citation correctness | 94.3% (33/35) |
-| Correct refusals | 100% (5/5) |
-| p95 latency | 2.7 s |
-| Average tokens per question | 1,241 in, 192 out |
+| Metric | Vector only | Hybrid (vector + BM25, RRF) |
+|---|---|---|
+| Page hit rate (expected page retrieved) | 100% | 100% |
+| Chunk hit rate (retrieved chunk contains the key fact) | 88.6% (31/35) | **97.1% (34/35)** |
+| Answer states the key fact | 74.3% | **88.6%** |
+| Citation correctness | 94.3% | **97.1%** |
+| Correct refusals | 100% | 100% |
+| p95 latency | 2.7 s | 2.8 s |
+| Average tokens per question | 1,241 in, 192 out | 1,195 in, 191 out |
 
-Both citation failures were retrieval misses, not model errors: the page was found, but the chunk holding the answer ranked below the top 6, so the model rightly said it could not find it. The page-level hit rate hides this, so the next step is to score retrieval at chunk level and add keyword search to the ranking.
+The page-level hit rate was 100% for both, which hid the problem: vector search found the right page but often not the chunk with the figure, so the model correctly said it could not find the answer. Adding keyword search fixed that for the Rent a Room, Income Tax rates and Capital Gains Tax reporting questions.
+
+Limits: the golden set is small and written by the author, and "answer states the key fact" is a substring check, so it under-counts correct answers that are phrased differently.
