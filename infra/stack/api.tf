@@ -143,9 +143,12 @@ resource "aws_lambda_permission" "api" {
 resource "aws_api_gateway_deployment" "this" {
   rest_api_id = aws_api_gateway_rest_api.this.id
 
+  # Hash only stable fields. Hashing whole resource objects changes after every apply, because
+  # Terraform fills in empty defaults, which would show a pointless replacement on every plan.
   triggers = {
     redeploy = sha1(jsonencode([
-      aws_api_gateway_method.post, aws_api_gateway_method.options, aws_api_gateway_integration.lambda,
+      [for m in [aws_api_gateway_method.post, aws_api_gateway_method.options] : [m.id, m.http_method, m.api_key_required, m.authorization]],
+      [for i in aws_api_gateway_integration.lambda : [i.id, i.uri, i.type]],
     ]))
   }
 

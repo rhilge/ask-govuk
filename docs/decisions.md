@@ -55,6 +55,7 @@ Each entry: what was chosen, what was rejected, and why. Newest at the bottom.
 - **Why:** no long-lived AWS keys in GitHub, and the evaluation can gate a release without CI holding broad permissions.
 - **What:** the role trusts `main` of this repository using GitHub's immutable subject claim (owner and repo IDs). CI may invoke the two models, query one index and update one Lambda function. Terraform runs from a laptop, so CI has no IAM or infrastructure permissions.
 - **Rejected:** a deploy role with broad infrastructure rights and remote Terraform state in CI. It would give a stronger story for a team, but it widens the blast radius of a compromised workflow for a one-person project.
+- **State:** Terraform state is kept in a private, versioned, encrypted S3 bucket (one key per stack), and is only used from a laptop. The CI role cannot read it. The state contains the API key value, so the bucket must stay private.
 
 ## 12. Public API spend control: REST API usage plan with a daily quota
 - **Why:** a public endpoint that calls a paid model needs a hard ceiling. An API Gateway HTTP API has per-second throttling only; a REST API usage plan adds a daily quota.
