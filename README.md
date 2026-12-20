@@ -9,7 +9,10 @@ Status: work in progress. Demo and write-up will live at [elcid.me](https://elci
 ## What exists so far
 
 - `askgovuk.fetch` downloads HMRC `guide` and `answer` documents from the public GOV.UK APIs.
-- `askgovuk.chunk` splits them by heading structure, keeping tables whole.
+- `askgovuk.chunk` splits them by heading structure, keeping tables whole and merging short sections (3,636 chunks across 1,393 pages).
+- `askgovuk.embed` embeds chunks with Titan Text Embeddings v2 and loads them into Amazon S3 Vectors.
+- `askgovuk.search` runs a vector search over that index.
+- `infra/` holds the Terraform: `bootstrap` (budget alarm, GitHub OIDC deploy role) and `stack` (vector bucket and index).
 - [Decisions log](docs/decisions.md) records what was chosen and what was rejected.
 
 ## Run it

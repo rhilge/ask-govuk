@@ -1,7 +1,8 @@
 """Split GOV.UK documents into chunks along their heading structure.
 
 Each chunk is one section under an h2/h3. Tables are never split. Sections longer
-than MAX_CHARS are split between blocks, never mid-paragraph.
+than MAX_CHARS are split between blocks, never mid-paragraph, and runs of short sections on
+the same page are merged up to MAX_CHARS so a chunk carries enough context to be retrieved.
 """
 
 import json
@@ -13,6 +14,7 @@ from bs4 import BeautifulSoup, Tag
 
 BASE = "https://www.gov.uk"
 MAX_CHARS = 2000
+MIN_CHARS = 400
 HEADINGS = ("h2", "h3")
 
 
@@ -35,7 +37,7 @@ def _block_text(el: Tag) -> str:
     return el.get_text(" ", strip=True)
 
 
-def split_html(html: str, fallback_heading: str) -> list[tuple[str, str]]:
+def split_html(html: str, fallback_heading: str, min_chars: int = MIN_CHARS) -> list[tuple[str, str]]:
     """Return (heading, text) sections from an HTML body."""
     soup = BeautifulSoup(html, "html.parser")
     sections: list[tuple[str, list[str]]] = [(fallback_heading, [])]
@@ -59,7 +61,15 @@ def split_html(html: str, fallback_heading: str) -> list[tuple[str, str]]:
             size += len(block)
         if current:
             out.append((heading, "\n\n".join(current)))
-    return out
+
+    merged: list[tuple[str, str]] = []
+    for heading, text in out:
+        if merged and len(merged[-1][1]) < min_chars and len(merged[-1][1]) + len(text) <= MAX_CHARS:
+            prev_heading, prev_text = merged[-1]
+            merged[-1] = (prev_heading, f"{prev_text}\n\n{heading}\n{text}")
+        else:
+            merged.append((heading, text))
+    return merged
 
 
 def chunk_document(doc: dict) -> list[Chunk]:
