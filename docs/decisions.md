@@ -50,3 +50,13 @@ Each entry: what was chosen, what was rejected, and why. Newest at the bottom.
 - **What:** an in-memory BM25 index over the chunk file, merged with the top 20 vector hits using reciprocal rank fusion (k=60). The abstain decision still uses the best vector distance, because BM25 scores are not comparable between questions.
 - **Result:** chunk hit rate 88.6% to 97.1%, answers containing the key fact 74.3% to 88.6%, citation correctness 94.3% to 97.1%, no change in refusals, about 0.1 s more latency.
 - **Rejected:** OpenSearch for keyword search (cost, see decision 3) and a reranker (to be tried next if the remaining miss matters).
+
+## 11. Delivery: OIDC role scoped to main, CI deploys code only
+- **Why:** no long-lived AWS keys in GitHub, and the evaluation can gate a release without CI holding broad permissions.
+- **What:** the role trusts `main` of this repository using GitHub's immutable subject claim (owner and repo IDs). CI may invoke the two models, query one index and update one Lambda function. Terraform runs from a laptop, so CI has no IAM or infrastructure permissions.
+- **Rejected:** a deploy role with broad infrastructure rights and remote Terraform state in CI. It would give a stronger story for a team, but it widens the blast radius of a compromised workflow for a one-person project.
+
+## 12. Public API spend control: REST API usage plan with a daily quota
+- **Why:** a public endpoint that calls a paid model needs a hard ceiling. An API Gateway HTTP API has per-second throttling only; a REST API usage plan adds a daily quota.
+- **What:** 1 request/s (burst 3), 150 requests/day for the whole API, Lambda concurrency capped at 3, and a monthly budget alarm. At about 0.2 US cents per question the worst case is about 9 USD a month.
+- **Trade-off:** the API key is visible in the demo page, so it identifies the page rather than protecting anything. The quota is a shared cap, so heavy use by one visitor can lock others out for the day.
