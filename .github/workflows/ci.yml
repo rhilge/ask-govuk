@@ -40,7 +40,7 @@ jobs:
       - run: uv sync
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-arn: ${{ env.AWS_ROLE_ARN }}
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - run: uv run python -m askgovuk.evaluate --check
       - uses: actions/upload-artifact@v4
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-arn: ${{ env.AWS_ROLE_ARN }}
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - run: scripts/build_lambda.sh
       - run: aws lambda update-function-code --function-name ask-govuk-query --zip-file fileb://build/lambda.zip
