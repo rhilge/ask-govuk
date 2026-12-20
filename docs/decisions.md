@@ -6,6 +6,7 @@ Each entry: what was chosen, what was rejected, and why. Newest at the bottom.
 - **Rejected:** calling the Anthropic API directly.
 - **Why:** Bedrock keeps inference inside the AWS account and IAM, which is what a UK public-sector client would require.
 - Checked on 2026-12-20: Claude Sonnet 5.5 and Haiku 5.5 are served in the account through EU inference profiles (`eu.anthropic.claude-sonnet-5-5`, `eu.anthropic.claude-haiku-5-5`). Embedding candidates are Titan Text Embeddings v2 and Cohere Embed v4.
+- On 2026-12-20 the account could list the 5.x models but not invoke them ("not available for this account"). Default answer model is Claude Haiku 4.5 (`eu.anthropic.claude-haiku-4-5-20251001-v1:0`); Sonnet 4.6 is the comparison model. Invocation also needs the Anthropic use-case form submitted in the Bedrock console.
 - **Still to check:** pricing for the chosen models.
 
 ## 2. Retrieval: own pipeline (chunk, embed, hybrid search)
@@ -38,3 +39,8 @@ Each entry: what was chosen, what was rejected, and why. Newest at the bottom.
 ## 8. Cost control
 - AWS Budgets alarm, API Gateway throttling, cheaper model for simple questions.
 - **Rejected:** an open endpoint, where a viral link could run up a bill.
+
+## 9. Abstain threshold: cosine distance 0.70
+- On the 40 golden questions, the best hit for every answerable question was at distance 0.53 or lower; four of five refusal questions scored 0.78 or higher. 0.70 sits in that gap.
+- The fifth refusal ("UK Income Tax rate in 2035") scored 0.54 because it is close to real tax content, so the prompt, not the threshold, has to refuse it.
+- Caveat: the golden questions were written by the author from page titles, so retrieval scores are optimistic. Revisit the threshold as the set grows.
