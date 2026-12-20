@@ -21,9 +21,12 @@ variable "region" {
   default = "eu-west-2"
 }
 
-variable "github_repo" {
+# The repo uses GitHub's immutable subject claim (owner and repo IDs, not just names), so the trust
+# policy keeps working through renames and cannot be taken over by someone reusing the name.
+# Check with: gh api repos/rhilge/ask-govuk/actions/oidc/customization/sub
+variable "github_sub_prefix" {
   type    = string
-  default = "rhilge/ask-govuk"
+  default = "repo:rhilge@371468877/ask-govuk@1504536007"
 }
 
 # AWS Budgets bills in USD; 13 USD is roughly the 10 GBP ceiling.
@@ -86,7 +89,7 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values   = ["${var.github_sub_prefix}:ref:refs/heads/main"]
     }
   }
 }
