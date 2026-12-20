@@ -96,7 +96,40 @@ resource "aws_iam_role" "github_deploy" {
   assume_role_policy = data.aws_iam_policy_document.github_trust.json
 }
 
-# Permissions are added alongside the resources they cover, so the role starts with none.
+data "aws_caller_identity" "current" {}
+
+locals {
+  account_id   = data.aws_caller_identity.current.account_id
+  answer_model = "anthropic.claude-haiku-4-5-20251001-v1:0"
+  index_arn    = "arn:aws:s3vectors:${var.region}:${local.account_id}:bucket/ask-govuk-${local.account_id}/index/govuk-chunks"
+}
+
+# What CI needs: run the evaluation (embed, search, answer) and ship new Lambda code. Nothing else.
+data "aws_iam_policy_document" "github_deploy" {
+  statement {
+    actions = ["bedrock:InvokeModel"]
+    resources = [
+      "arn:aws:bedrock:${var.region}::foundation-model/amazon.titan-embed-text-v2:0",
+      "arn:aws:bedrock:eu-*::foundation-model/${local.answer_model}",
+      "arn:aws:bedrock:${var.region}:${local.account_id}:inference-profile/eu.${local.answer_model}",
+    ]
+  }
+
+  statement {
+    actions   = ["s3vectors:QueryVectors", "s3vectors:GetVectors"]
+    resources = [local.index_arn]
+  }
+
+  statement {
+    actions   = ["lambda:UpdateFunctionCode", "lambda:GetFunction"]
+    resources = ["arn:aws:lambda:${var.region}:${local.account_id}:function:ask-govuk-query"]
+  }
+}
+
+resource "aws_iam_role_policy" "github_deploy" {
+  role   = aws_iam_role.github_deploy.id
+  policy = data.aws_iam_policy_document.github_deploy.json
+}
 
 output "github_deploy_role_arn" {
   value = aws_iam_role.github_deploy.arn

@@ -70,6 +70,7 @@ def answer(question: str) -> dict:
         "citations": [],
         "abstained": True,
         "reason": "below_threshold",
+        "sources": [],
         "retrieval": RETRIEVAL,
         "retrieved": [{"url": h["url"], "distance": None if h.get("distance") is None else round(h["distance"], 3)} for h in hits],
         "model_id": MODEL_ID,
@@ -93,12 +94,18 @@ def answer(question: str) -> dict:
         else:
             urls, ok = check_citations(text, sources)
             if ok:
-                result.update(answer=text, citations=urls, abstained=False, reason="answered")
+                result.update(
+                    answer=text,
+                    citations=urls,
+                    sources=[{"n": i, "url": s["url"], "title": s["title"], "section": s["section"]} for i, s in enumerate(sources, 1)],
+                    abstained=False,
+                    reason="answered",
+                )
             else:
                 result["reason"] = "citation_check_failed"
 
     result["latency_ms"] = round((time.time() - start) * 1000)
-    print(json.dumps({k: v for k, v in result.items() if k != "answer"}))
+    print(json.dumps({k: v for k, v in result.items() if k not in ("answer", "sources")}))
     return result
 
 
