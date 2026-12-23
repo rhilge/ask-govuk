@@ -78,7 +78,7 @@ resource "aws_lambda_function" "query" {
   source_code_hash               = filebase64sha256("${path.module}/../../build/lambda.zip")
   memory_size                    = 512
   timeout                        = 30
-  reserved_concurrent_executions = 3
+  reserved_concurrent_executions = 0 # paused: nothing can invoke the function. Set back to 3 to resume.
 
   environment {
     variables = {
